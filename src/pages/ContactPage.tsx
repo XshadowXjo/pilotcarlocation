@@ -149,8 +149,8 @@ export default function ContactPage() {
           <aside className="space-y-4 text-sm">
             <div className="rounded-xl border border-border bg-card p-5">
               <h2 className="text-lg font-bold">Téléphone</h2>
-              <a href="tel:0600000000" className="mt-2 block font-semibold text-primary">
-                06 00 00 00 00
+              <a href="tel:+33769292536" className="mt-2 block font-semibold text-primary">
+                07 69 29 25 36
               </a>
               <a href="mailto:contact@pilotcarelite.fr" className="mt-1 block text-muted-foreground">
                 contact@pilotcarelite.fr

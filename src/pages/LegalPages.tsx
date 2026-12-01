@@ -46,29 +46,30 @@ export function MentionsLegalesPage() {
     <LegalLayout title="Mentions" highlight="légales">
       <Section title="Éditeur du site">
         <p>
-          Le site est édité par <strong>Pilot Car Élite (PCE)</strong>, <Todo>forme juridique (EI, SASU, SARL…)</Todo>{' '}
-          au capital de <Todo>montant</Todo> €, immatriculée sous le numéro SIRET <Todo>numéro</Todo>{' '}
-          (RCS <Todo>ville</Todo>), dont le siège est situé <Todo>adresse complète</Todo>, Yvelines (78).
+          Le site Pilot Car Élite est édité par <strong>Pilot Car Location (PCL)</strong>, société par actions
+          simplifiée à capital variable (capital minimum : 100 €), immatriculée au RCS de Paris sous le numéro
+          106 149 172, dont le siège est situé 47 rue Vivienne, 75002 Paris.
         </p>
         <p>
-          Numéro de TVA intracommunautaire : <Todo>numéro, ou « TVA non applicable, art. 293 B du CGI »</Todo>.
+          Numéro de TVA intracommunautaire : <Todo>à confirmer : FR20 106 149 172 (calculé à partir du SIREN), ou « TVA non applicable, art. 293 B du CGI »</Todo>.
         </p>
         <p>
-          Directeur de la publication : <Todo>nom du dirigeant</Todo>.
+          Directeur de la publication : Alassane Issa Deme, président.
         </p>
         <p>
-          Contact : <Todo>téléphone réel (le site affiche encore 06 00 00 00 00)</Todo> —{' '}
+          Contact : 07 69 29 25 36 —{' '}
           <Todo>adresse e-mail réelle</Todo>.
         </p>
       </Section>
 
       <Section title="Hébergement">
         <p>
-          Site web : <Todo>hébergeur choisi (nom, adresse, téléphone), par exemple Netlify, Vercel ou Cloudflare</Todo>.
+          Site web : Cloudflare, Inc. (Cloudflare Pages), 101 Townsend Street, San Francisco, CA 94107,
+          États-Unis (cloudflare.com).
         </p>
         <p>
-          Données (base de données, comptes clients, documents) : Supabase (supabase.com),{' '}
-          <Todo>adresse postale à reprendre des conditions de Supabase</Todo>. Les données du site sont
+          Données (base de données, comptes clients, documents) : Supabase Pte. Ltd., 65 Chulia Street
+          #38-02/03, OCBC Centre, Singapore 049513 (supabase.com). Les données du site sont
           stockées dans l'Union européenne (Irlande).
         </p>
       </Section>
@@ -104,13 +105,15 @@ export function ConditionsGeneralesPage() {
 
       <Section title="2. Conditions pour louer">
         <p>
-          Le conducteur doit être âgé d'au moins <Todo>âge minimum</Todo> ans et titulaire d'un permis B valide
-          depuis au moins <Todo>nombre</Todo> ans. Lors de la réservation, il fournit une copie de son permis
+          Le conducteur doit être majeur (18 ans révolus) et titulaire d'un permis B valide. Les jeunes
+          conducteurs sont acceptés. Lors de la réservation, il fournit une copie de son permis
           (recto et verso), de sa pièce d'identité (recto et verso) et un justificatif de domicile. Les
           originaux sont présentés lors de la remise du véhicule.
         </p>
         <p>
-          Conducteur additionnel : <Todo>autorisé ou non, conditions et tarif</Todo>.
+          Conducteur additionnel : autorisé uniquement s'il est déclaré lors de la demande de réservation,
+          avec les mêmes pièces justificatives que le conducteur principal (permis, pièce d'identité et
+          justificatif de domicile). Il doit remplir les mêmes conditions. Ce service est gratuit.
         </p>
       </Section>
 
@@ -134,10 +137,11 @@ export function ConditionsGeneralesPage() {
         </p>
         <p>
           Après confirmation, un <strong>acompte de 50 %</strong> du montant total est demandé par lien de
-          paiement sécurisé (Stripe). Le solde est réglé <Todo>moment et moyens de paiement du solde</Todo>.
+          paiement sécurisé (Stripe). Le solde est réglé au moment du départ, lors de la remise du véhicule.
         </p>
         <p>
-          Kilométrage inclus : 250 km pour 24 h, 750 km pour 3 jours, <Todo>kilométrage inclus à la semaine</Todo>.
+          Kilométrage inclus : 250 km par jour de location, soit 250 km pour 24 h, 750 km pour 3 jours et
+          1 750 km pour la semaine.
           Chaque kilomètre supplémentaire est facturé 0,50 €.
         </p>
       </Section>
@@ -163,9 +167,9 @@ export function ConditionsGeneralesPage() {
           avant la réservation.
         </p>
         <p>
-          Un état des lieux contradictoire est réalisé au départ et au retour. Le véhicule est restitué avec{' '}
-          <Todo>le même niveau de carburant / plein fait</Todo>. Retard de restitution :{' '}
-          <Todo>tolérance et pénalités</Todo>.
+          Un état des lieux contradictoire est réalisé au départ et au retour. Le véhicule est restitué avec
+          le même niveau de carburant qu'au départ ; à défaut, le carburant manquant est facturé. Tout retard
+          de restitution est facturé 5 € par tranche de 30 minutes entamée.
         </p>
       </Section>
 
@@ -183,21 +187,28 @@ export function ConditionsGeneralesPage() {
           s'applique pas aux locations de véhicules fournies à une date déterminée.
         </p>
         <p>
-          Conditions d'annulation par le client : <Todo>délais, et part de l'acompte remboursée ou conservée</Todo>.
+          Le client peut annuler sa réservation jusqu'à la veille du début de la location à 23 h 59 : l'acompte
+          lui est alors intégralement remboursé. Passé ce délai, l'acompte reste acquis au loueur.
           En cas de refus de la demande par le loueur, aucun montant n'est dû.
         </p>
       </Section>
 
       <Section title="9. Assurance et responsabilité">
         <p>
-          Le véhicule est assuré tous risques. Une franchise de <Todo>montant</Todo> € reste à la charge du
-          client en cas de sinistre responsable. <Todo>Exclusions (conduite sous l'emprise d'alcool, conducteur
-          non déclaré, usage sur circuit, etc.)</Todo>
+          Le véhicule est assuré tous risques. En cas de sinistre responsable, de vol ou d'incendie, la
+          franchise de l'assurance reste à la charge du client : 519 € pour la Renault Clio 5 et 819 € pour la
+          Volkswagen Golf 8 GTI. Une franchise supplémentaire de 750 € s'applique si le conducteur est novice
+          (permis de moins de 3 ans). En cas de bris de glace, la franchise est de 79 € (Clio 5) ou 89 €
+          (Golf 8 GTI) pour un remplacement.
+        </p>
+        <p>
+          L'assurance ne couvre pas les dommages causés par un conducteur non déclaré, sous l'emprise d'alcool
+          ou de stupéfiants, lors d'un usage sur circuit ou en compétition, ou en violation des présentes
+          conditions : le client en supporte alors l'intégralité du coût.
         </p>
         <p>
           Le client est responsable des infractions commises pendant la location (amendes, péages,
-          stationnement). Les avis de contravention lui sont réattribués. Frais de gestion :{' '}
-          <Todo>montant éventuel</Todo>.
+          stationnement). Les avis de contravention lui sont réattribués. Aucun frais de gestion n'est facturé.
         </p>
       </Section>
 
@@ -218,7 +229,7 @@ export function ConfidentialitePage() {
     <LegalLayout title="Politique de" highlight="confidentialité">
       <Section title="Responsable du traitement">
         <p>
-          Pilot Car Élite, <Todo>adresse du siège</Todo>. Contact pour toute question sur vos données :{' '}
+          Pilot Car Location (PCL), exploitant le site Pilot Car Élite, 47 rue Vivienne, 75002 Paris. Contact pour toute question sur vos données :{' '}
           <Todo>adresse e-mail dédiée</Todo>.
         </p>
       </Section>
@@ -258,7 +269,7 @@ export function ConfidentialitePage() {
           <li>Swikly : caution en ligne.</li>
           <li>Resend : envoi des e-mails de réservation.</li>
           <li>OpenRouteService (HeiGIT, Allemagne) : calcul de la distance de livraison à partir de l'adresse saisie.</li>
-          <li><Todo>hébergeur du site une fois choisi</Todo>.</li>
+          <li>Cloudflare : hébergement du site.</li>
         </ul>
         <p>
           Certains de ces prestataires sont établis hors de l'Union européenne (notamment aux États-Unis). Les
@@ -270,8 +281,8 @@ export function ConfidentialitePage() {
       <Section title="Durée de conservation">
         <ul className="list-disc space-y-1 pl-5">
           <li>
-            Copies du permis, de la pièce d'identité et du justificatif : <Todo>durée, par exemple 3 mois après
-            la fin de la location sauf litige en cours</Todo>.
+            Copies du permis, de la pièce d'identité et du justificatif : 6 mois après la fin de la location, sauf litige
+            en cours.
           </li>
           <li>Données de réservation et de facturation : 10 ans (obligation comptable).</li>
           <li>Compte client : jusqu'à sa suppression, ou 3 ans après la dernière activité.</li>

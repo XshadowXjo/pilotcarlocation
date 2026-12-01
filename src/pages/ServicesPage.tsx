@@ -4,12 +4,12 @@ import { useVehicles } from '../hooks/useVehicles'
 const includedKm: Record<'24h' | '3j' | 'semaine', string> = {
   '24h': '250 km',
   '3j': '750 km',
-  'semaine': 'À renseigner',
+  'semaine': '1 750 km',
 }
 
 const infoCards = [
   { title: 'Inclus', text: 'Carte grise valide incluse, Assurance tous risques, kilométrage indiqué.' },
-  { title: 'Surplus', text: 'Km supplémentaires: 0,50 €/ km, Km supplémentaires: 0,50 €/ km' },
+  { title: 'Surplus', text: 'Km supplémentaires : 0,50 € / km' },
   { title: 'Longue durée', text: 'Au-delà de 6 jours : Contactez nous pour demandez un devis.' },
 ]
 

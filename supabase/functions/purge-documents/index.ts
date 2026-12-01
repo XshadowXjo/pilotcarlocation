@@ -9,7 +9,7 @@ import { corsHeaders, json, errorResponse, createAdminClient, requireAdmin } fro
 // Appel : par un admin depuis le site, ou automatiquement avec la clé service_role.
 
 const BUCKET = 'reservation-documents'
-const RETENTION_DAYS = Number(Deno.env.get('DOCUMENT_RETENTION_DAYS') ?? 90)
+const RETENTION_DAYS = Number(Deno.env.get('DOCUMENT_RETENTION_DAYS') ?? 180)
 const ORPHAN_GRACE_DAYS = 2
 const DOCUMENT_COLUMNS = ['permis_recto_path', 'permis_verso_path', 'cni_recto_path', 'cni_verso_path', 'justificatif_path']
 const SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
