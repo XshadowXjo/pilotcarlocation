@@ -152,8 +152,8 @@ export default function ContactPage() {
               <a href="tel:+33769292536" className="mt-2 block font-semibold text-primary">
                 07 69 29 25 36
               </a>
-              <a href="mailto:contact@pilotcarelite.fr" className="mt-1 block text-muted-foreground">
-                contact@pilotcarelite.fr
+              <a href="mailto:pilotcarelite@gmail.com" className="mt-1 block text-muted-foreground">
+                pilotcarelite@gmail.com
               </a>
             </div>
 

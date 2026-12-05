@@ -1,17 +1,10 @@
 import { Link } from 'react-router-dom'
 import type { ReactNode } from 'react'
 
-// Brouillons des pages légales, rédigés à partir de ce que fait réellement le site.
-// Tout ce qui est marqué <Todo> doit être complété par le loueur, et l'ensemble relu
-// par un professionnel (avocat, expert-comptable) avant la mise en ligne.
+// Pages légales, rédigées à partir de ce que fait réellement le site.
+// À faire relire par un professionnel (avocat, expert-comptable).
 
-const LAST_UPDATE = '20 novembre 2026'
-
-function Todo({ children }: { children: ReactNode }) {
-  return (
-    <mark className="rounded bg-yellow-300/70 px-1 font-semibold text-black">À COMPLÉTER : {children}</mark>
-  )
-}
+const LAST_UPDATE = '5 décembre 2026'
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -51,14 +44,14 @@ export function MentionsLegalesPage() {
           106 149 172, dont le siège est situé 47 rue Vivienne, 75002 Paris.
         </p>
         <p>
-          Numéro de TVA intracommunautaire : <Todo>à confirmer : FR20 106 149 172 (calculé à partir du SIREN), ou « TVA non applicable, art. 293 B du CGI »</Todo>.
+          Numéro de TVA intracommunautaire : FR20 106 149 172.
         </p>
         <p>
           Directeur de la publication : Alassane Issa Deme, président.
         </p>
         <p>
           Contact : 07 69 29 25 36 —{' '}
-          <Todo>adresse e-mail réelle</Todo>.
+          pilotcarelite@gmail.com.
         </p>
       </Section>
 
@@ -154,9 +147,10 @@ export function ConditionsGeneralesPage() {
         </p>
         <p>
           La caution n'est pas débitée si le véhicule est restitué dans l'état où il a été remis. Elle est
-          libérée après la restitution et le contrôle du véhicule, dans un délai de <Todo>délai</Todo>. En cas
+          libérée après la restitution et le contrôle du véhicule, dans les 24 heures si aucun problème n'est constaté. En cas
           de dommage, de carburant manquant, de kilomètres supplémentaires ou de frais impayés, le loueur peut
-          la débiter à hauteur des sommes dues, sur justificatifs.
+          la débiter à hauteur des sommes dues, sur justificatifs. En cas de dommage, la caution est conservée
+          jusqu'à réception du devis de réparation, puis libérée pour la part qui excède le montant dû.
         </p>
       </Section>
 
@@ -212,11 +206,10 @@ export function ConditionsGeneralesPage() {
         </p>
       </Section>
 
-      <Section title="10. Réclamations et médiation">
+      <Section title="10. Réclamations">
         <p>
-          Toute réclamation peut être adressée à <Todo>adresse e-mail ou postale</Todo>. À défaut de solution
-          amiable, le client consommateur peut saisir gratuitement le médiateur de la consommation :{' '}
-          <Todo>nom et site du médiateur auquel le loueur adhère (adhésion obligatoire)</Todo>.
+          Toute réclamation peut être adressée à pilotcarelite@gmail.com ou par courrier au 47 rue Vivienne,
+          75002 Paris.
         </p>
         <p>Les présentes conditions sont soumises au droit français.</p>
       </Section>
@@ -230,7 +223,7 @@ export function ConfidentialitePage() {
       <Section title="Responsable du traitement">
         <p>
           Pilot Car Location (PCL), exploitant le site Pilot Car Élite, 47 rue Vivienne, 75002 Paris. Contact pour toute question sur vos données :{' '}
-          <Todo>adresse e-mail dédiée</Todo>.
+          pilotcarelite@gmail.com.
         </p>
       </Section>
 
@@ -293,7 +286,7 @@ export function ConfidentialitePage() {
       <Section title="Vos droits">
         <p>
           Vous pouvez demander l'accès à vos données, leur rectification, leur suppression, leur portabilité,
-          ou vous opposer à un traitement, en écrivant à <Todo>adresse e-mail dédiée</Todo>. Si vous estimez
+          ou vous opposer à un traitement, en écrivant à pilotcarelite@gmail.com. Si vous estimez
           que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (cnil.fr).
         </p>
       </Section>
