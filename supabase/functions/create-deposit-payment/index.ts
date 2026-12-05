@@ -31,7 +31,7 @@ Deno.serve(async (req) => {
       depositUrl = await createDepositCheckout(supabaseAdmin, reservation)
     }
 
-    // 2. Caution en ligne (Swikly) : un échec ici n'empêche pas l'envoi de l'acompte
+    // 2. Caution en ligne (empreinte Stripe) : un échec ici n'empêche pas l'envoi de l'acompte
     let caution: CautionOutcome = { state: 'not_required' }
     let cautionError: string | null = null
     try {
@@ -41,9 +41,13 @@ Deno.serve(async (req) => {
       console.error('Caution non créée :', cautionError)
     }
     const cautionUrl = caution.state === 'link' ? caution.link : null
+    const cautionLater = caution.state === 'too_early' ? caution.availableFrom : null
 
     if (!depositUrl && !cautionUrl) {
       if (cautionError) throw new Error(`Caution : ${cautionError}`)
+      if (cautionLater) {
+        throw new Error(`Acompte déjà réglé. Le lien de caution pourra être envoyé à partir du ${formatDate(cautionLater)}`)
+      }
       throw new Error('Rien à envoyer : acompte déjà réglé et aucune caution en ligne en attente')
     }
 
@@ -58,7 +62,7 @@ Deno.serve(async (req) => {
         ? 'Votre réservation est confirmée — acompte et caution à régler'
         : depositUrl
           ? 'Votre réservation est confirmée — acompte à régler'
-          : 'Votre réservation est confirmée — caution à valider'
+          : 'Votre caution — empreinte bancaire à valider'
 
     const html = `
       <h2>Réservation confirmée — ${escapeHtml(reservation.vehicles?.name)}</h2>
@@ -72,8 +76,16 @@ Deno.serve(async (req) => {
       }
       ${
         cautionUrl
-          ? `<p>La caution de <strong>${escapeHtml(reservation.caution_amount)} €</strong> est à valider en ligne avant la location :</p>
-             <p><a href="${cautionUrl}">Valider la caution</a></p>`
+          ? `<p>La caution de <strong>${escapeHtml(reservation.caution_amount)} €</strong> est à valider en ligne avant la location.
+             Il s'agit d'une empreinte bancaire : le montant est bloqué sur votre carte, mais pas débité.</p>
+             <p><a href="${cautionUrl}">Valider la caution</a></p>
+             <p style="font-size:12px;color:#888;">Ce lien est valable 24 heures. Passé ce délai, demandez-en un nouveau depuis votre espace client ou en nous contactant.</p>`
+          : ''
+      }
+      ${
+        cautionLater
+          ? `<p>La caution de <strong>${escapeHtml(reservation.caution_amount)} €</strong> se fait par empreinte bancaire
+             (montant bloqué, pas débité). Le lien vous sera envoyé la veille du départ, le ${formatDate(cautionLater)}.</p>`
           : ''
       }
       ${onSiteNote}
@@ -89,7 +101,7 @@ Deno.serve(async (req) => {
       throw new Error(`Resend a refusé l'envoi: ${await resendResponse.text()}`)
     }
 
-    return json({ success: true, depositSent: !!depositUrl, cautionSent: !!cautionUrl, cautionError })
+    return json({ success: true, depositSent: !!depositUrl, cautionSent: !!cautionUrl, cautionLater, cautionError })
   } catch (err) {
     return errorResponse(err)
   }

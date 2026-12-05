@@ -142,15 +142,19 @@ export function ConditionsGeneralesPage() {
       <Section title="5. Caution">
         <p>
           Une caution dont le montant dépend du véhicule (indiqué sur sa fiche et dans le récapitulatif) est
-          exigée. Elle est soit bloquée en ligne via notre partenaire Swikly, soit réglée sur place lors de la
-          remise du véhicule, au choix du client lors de la réservation.
+          exigée. Elle est soit bloquée en ligne par empreinte bancaire via notre prestataire de paiement
+          Stripe, soit réglée sur place lors de la remise du véhicule, au choix du client lors de la réservation.
+          L'empreinte bancaire bloque le montant sur la carte du client sans le débiter ; le lien pour la
+          réaliser est envoyé la veille du départ, car une empreinte reste valable 7 jours au plus.
         </p>
         <p>
           La caution n'est pas débitée si le véhicule est restitué dans l'état où il a été remis. Elle est
           libérée après la restitution et le contrôle du véhicule, dans les 24 heures si aucun problème n'est constaté. En cas
           de dommage, de carburant manquant, de kilomètres supplémentaires ou de frais impayés, le loueur peut
-          la débiter à hauteur des sommes dues, sur justificatifs. En cas de dommage, la caution est conservée
-          jusqu'à réception du devis de réparation, puis libérée pour la part qui excède le montant dû.
+          la débiter à hauteur des sommes dues, sur justificatifs. En cas de dommage, la caution sur place est
+          conservée jusqu'à réception du devis de réparation, puis restituée pour la part qui excède le montant
+          dû. Pour une empreinte bancaire, le loueur débite le montant estimé des réparations avant son
+          expiration, puis rembourse la différence à réception du devis.
         </p>
       </Section>
 
@@ -237,7 +241,7 @@ export function ConfidentialitePage() {
           <li>Messages envoyés via le formulaire de contact.</li>
         </ul>
         <p>
-          Les données de carte bancaire sont saisies directement chez Stripe (acompte) et Swikly (caution) :
+          Les données de carte bancaire sont saisies directement chez Stripe (acompte et caution) :
           elles ne transitent pas par nos serveurs et nous ne les conservons pas.
         </p>
       </Section>
@@ -258,8 +262,7 @@ export function ConfidentialitePage() {
         <p>Uniquement l'équipe Pilot Car Élite et les prestataires techniques nécessaires au service :</p>
         <ul className="list-disc space-y-1 pl-5">
           <li>Supabase : base de données, comptes et stockage des documents, hébergés dans l'Union européenne (Irlande).</li>
-          <li>Stripe : paiement de l'acompte.</li>
-          <li>Swikly : caution en ligne.</li>
+          <li>Stripe : paiement de l'acompte et empreinte bancaire de caution.</li>
           <li>Resend : envoi des e-mails de réservation.</li>
           <li>OpenRouteService (HeiGIT, Allemagne) : calcul de la distance de livraison à partir de l'adresse saisie.</li>
           <li>Cloudflare : hébergement du site.</li>

@@ -3,7 +3,7 @@ import { ensureCautionLink } from '../_shared/caution.ts'
 
 const supabaseAdmin = createAdminClient()
 
-// Lien de caution Swikly, demandé par le client depuis son espace
+// Lien de l'empreinte bancaire de caution (Stripe), demandé par le client depuis son espace
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
 
@@ -23,7 +23,8 @@ Deno.serve(async (req) => {
     const outcome = await ensureCautionLink(supabaseAdmin, reservation)
     if (outcome.state === 'link') return json({ url: outcome.link })
     if (outcome.state === 'secured') return json({ alreadySecured: true })
-    if (outcome.state === 'released') return json({ released: true })
+    if (outcome.state === 'released' || outcome.state === 'captured') return json({ released: true })
+    if (outcome.state === 'too_early') return json({ availableFrom: outcome.availableFrom })
     throw new HttpError(400, 'Aucune caution en ligne pour cette réservation')
   } catch (err) {
     return errorResponse(err)

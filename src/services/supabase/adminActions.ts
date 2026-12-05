@@ -4,6 +4,7 @@ import { functionErrorMessage } from '../../lib/functionErrors'
 export interface SendLinksResult {
   depositSent: boolean
   cautionSent: boolean
+  cautionLater: string | null
   cautionError: string | null
 }
 
@@ -15,6 +16,16 @@ export async function sendConfirmationLinks(reservationId: string): Promise<Send
   if (error) throw new Error(await functionErrorMessage(error))
   if (data?.error) throw new Error(data.error)
   return data as SendLinksResult
+}
+
+// Retient tout ou partie de l'empreinte de caution (le reste est libéré par Stripe)
+export async function captureCaution(reservationId: string, amount: number): Promise<void> {
+  const { data, error } = await supabase.functions.invoke('capture-caution', {
+    body: { reservationId, amount },
+  })
+
+  if (error) throw new Error(await functionErrorMessage(error))
+  if (data?.error) throw new Error(data.error)
 }
 
 export async function releaseCaution(reservationId: string): Promise<void> {

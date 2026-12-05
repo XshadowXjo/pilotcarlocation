@@ -74,8 +74,11 @@ create table if not exists public.reservations (
   caution_amount numeric,
   caution_method text,
   caution_status text not null default 'none'::text,
-  swikly_id text,
-  caution_link text
+  caution_session_id text,
+  caution_link text,
+  caution_payment_intent_id text,
+  caution_authorized_at timestamp with time zone,
+  caution_captured_amount numeric
 );
 
 create table if not exists public.user_profiles (

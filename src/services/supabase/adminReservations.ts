@@ -24,6 +24,8 @@ export interface AdminReservation {
   cautionMethod: string | null
   cautionAmount: number | null
   cautionStatus: string
+  cautionAuthorizedAt: string | null
+  cautionCapturedAmount: number | null
   createdAt: string
   isExtension: boolean
   documentPaths: Partial<Record<FileKey, string>>
@@ -45,6 +47,8 @@ function mapRowToAdminReservation(row: any): AdminReservation {
     cautionMethod: row.caution_method,
     cautionAmount: row.caution_amount,
     cautionStatus: row.caution_status ?? 'none',
+    cautionAuthorizedAt: row.caution_authorized_at ?? null,
+    cautionCapturedAmount: row.caution_captured_amount ?? null,
     createdAt: row.created_at,
     isExtension: !!row.parent_reservation_id,
     documentPaths: {

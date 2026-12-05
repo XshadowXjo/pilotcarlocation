@@ -7,7 +7,7 @@ interface CautionChoiceProps {
 }
 
 const OPTIONS: { value: CautionMethod; label: string; hint: string }[] = [
-  { value: 'online', label: 'Régler la caution en ligne', hint: 'De façon sécurisée, via Swikly.' },
+  { value: 'online', label: 'Régler la caution en ligne', hint: 'Empreinte bancaire sécurisée (Stripe) : bloquée, pas débitée.' },
   { value: 'on_site', label: 'Régler la caution sur place', hint: 'Au moment de récupérer le véhicule.' },
 ]
 

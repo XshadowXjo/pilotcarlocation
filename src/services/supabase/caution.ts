@@ -5,6 +5,7 @@ export interface CautionLinkResult {
   url?: string
   alreadySecured?: boolean
   released?: boolean
+  availableFrom?: string
 }
 
 export async function getCautionLink(reservationId: string): Promise<CautionLinkResult> {

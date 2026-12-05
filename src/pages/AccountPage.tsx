@@ -43,6 +43,18 @@ function getStatusMessage(r: ReservationRecord): string {
   return "Réservation confirmée. Merci de régler l'acompte pour la finaliser."
 }
 
+// Le lien d'empreinte n'est proposé qu'à partir de la veille du départ (une empreinte dure 7 jours)
+function cautionAvailableFrom(startDate: string): string {
+  const date = new Date(`${startDate}T12:00:00Z`)
+  date.setUTCDate(date.getUTCDate() - 1)
+  return date.toISOString().slice(0, 10)
+}
+
+function isCautionWindowOpen(startDate: string): boolean {
+  const today = new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(new Date())
+  return today >= cautionAvailableFrom(startDate)
+}
+
 function getCautionMessage(r: ReservationRecord): string | null {
   if (!r.cautionMethod || !r.cautionAmount || r.status === 'cancelled') return null
 
@@ -52,9 +64,13 @@ function getCautionMessage(r: ReservationRecord): string | null {
   if (r.status !== 'confirmed') {
     return `Caution de ${r.cautionAmount} € : le lien vous sera envoyé après la confirmation de votre réservation.`
   }
-  if (r.cautionStatus === 'accepted') return `Caution de ${r.cautionAmount} € validée.`
+  if (r.cautionStatus === 'accepted') return `Caution de ${r.cautionAmount} € validée (empreinte bancaire, non débitée).`
   if (r.cautionStatus === 'released') return `Caution de ${r.cautionAmount} € libérée.`
-  return `Caution de ${r.cautionAmount} € à valider en ligne avant la location.`
+  if (r.cautionStatus === 'captured') return `Caution : une retenue a été effectuée. Contactez-nous pour le détail.`
+  if (!isCautionWindowOpen(r.startDate)) {
+    return `Caution de ${r.cautionAmount} € par empreinte bancaire : à valider à partir du ${formatDate(cautionAvailableFrom(r.startDate))}.`
+  }
+  return `Caution de ${r.cautionAmount} € à valider en ligne avant la location (empreinte bancaire, non débitée).`
 }
 
 function PayDepositButton({ reservationId, onAlreadyPaid }: { reservationId: string; onAlreadyPaid: () => void }) {
@@ -101,6 +117,10 @@ function PayCautionButton({ reservationId, onResolved }: { reservationId: string
       const result = await getCautionLink(reservationId)
       if (result.alreadySecured || result.released) {
         onResolved()
+        return
+      }
+      if (result.availableFrom) {
+        setError(`Disponible à partir du ${formatDate(result.availableFrom)}.`)
         return
       }
       if (result.url) {
@@ -165,7 +185,8 @@ function AccountDashboard() {
               isConfirmed &&
               r.cautionMethod === 'online' &&
               !!r.cautionAmount &&
-              !['accepted', 'released'].includes(r.cautionStatus)
+              !['accepted', 'released', 'captured'].includes(r.cautionStatus) &&
+              isCautionWindowOpen(r.startDate)
 
             return (
               <li key={r.id} className="rounded-lg border border-border bg-card p-4">

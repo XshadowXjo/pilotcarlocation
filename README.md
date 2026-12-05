@@ -1,13 +1,13 @@
 # Pilot Car Élite — site de location
 
 Site de location de véhicules : catalogue, réservation en ligne, paiement de l'acompte (Stripe),
-caution en ligne (Swikly), espace client et administration.
+caution en ligne par empreinte bancaire (Stripe), espace client et administration.
 
 ## Stack
 
 - **Front** : React 19 + Vite + Tailwind CSS 4 (`src/`)
 - **Back** : Supabase — base Postgres, authentification, stockage des documents, fonctions Edge (`supabase/functions/`)
-- **Services** : Stripe (acompte), Swikly (caution), Resend (e-mails), OpenRouteService (prix de livraison)
+- **Services** : Stripe (acompte et empreinte de caution), Resend (e-mails), OpenRouteService (prix de livraison)
 
 ## Démarrer en local
 
